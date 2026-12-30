@@ -3,180 +3,1051 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YokosaCardJobs Zambia — Verified Graduate Talent Cards & Scouting Board</title>
-  <meta name="description" content="YokosaCardJobs Zambia connects verified university and college graduates from UNZA, CBU, NRDC, Mulungushi, and Cavendish directly with hiring managers across Lusaka, Kitwe, Ndola, and Zambia." />
-  <meta name="keywords" content="YokosaCardJobs Zambia, jobs in Zambia, Lusaka, Kitwe, Ndola, UNZA, CBU, NRDC, Mulungushi, Cavendish, graduate talent cards, recruitment Zambia" />
-  
-  <!-- Open Graph Social Preview -->
-  <meta property="og:title" content="YokosaCardJobs Zambia — Reverse Recruitment & Talent Cards" />
-  <meta property="og:description" content="Filter verified Zambian graduates by qualification, university, and Top 5 subject scores. Unlock via Mobile Money and interview on WhatsApp Video." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://github.io" />
-
-  <!-- Schema.org Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "YokosaCardJobs Zambia",
-    "url": "https://github.io",
-    "description": "Independent digital discovery bridge connecting Zambian graduates directly with hiring managers."
-  }
-  </script>
-
-  <!-- Tailwind CSS -->
-  <script src="https://tailwindcss.com"></script>
-  
+  <title>YokosaCardJobs — Reverse Recruitment Bridge</title>
   <style>
-    /* Slate-Gray Gradient Frame for Gray Overlay Talent Cards */
-    .talent-card-frame {
-      background: linear-gradient(145deg, #334155 0%, #475569 50%, #1e293b 100%);
-      border: 1px solid #64748b;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
     }
-    .inner-panel {
-      background-color: #ffffff;
+    .hidden { display: none !important; }
+
+    /* Disclaimer Banner */
+    .disclaimer-bar {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      padding: 0.5rem 1rem;
+      text-align: center;
+    }
+    .disclaimer-bar strong { color: #38bdf8; }
+
+    /* Header */
+    header {
+      background-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.75rem; color: #e0f2fe; }
+    .sync-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #065f46;
+      color: #a7f3d0;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+    .nav-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-btns button {
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-nav-light { background: #ffffff; color: #0369a1; }
+    .btn-nav-light:hover { background: #f0f9ff; }
+    .btn-nav-dark { background: #075985; color: #ffffff; }
+    .btn-nav-dark:hover { background: #0c4a6e; }
+    .btn-nav-mid { background: #0369a1; color: #ffffff; }
+    .btn-nav-mid:hover { background: #075985; }
+    .btn-nav-admin { background: #1e293b; color: #fcd34d; }
+    .btn-nav-admin:hover { background: #0f172a; }
+
+    /* Main Layout */
+    main { max-width: 1152px; margin: 0 auto; padding: 1.5rem 1rem; }
+
+    /* Unlock Strip */
+    .unlock-strip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .unlock-strip h2 { font-size: 0.9rem; font-weight: 700; color: #0f172a; }
+    .unlock-strip p { font-size: 0.75rem; color: #475569; }
+    .pack-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pack-links a {
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+    }
+    .pack-sky { background: #e0f2fe; color: #075985; }
+    .pack-amber { background: #fef3c7; color: #78350f; }
+    .pack-emerald { background: #d1fae5; color: #064e3b; }
+
+    /* Filters */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .filter-grid input, .filter-grid select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      background: #ffffff;
+    }
+
+    /* Talent Cards Grid - Cool Gray Overlay Style */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+    .talent-card {
+      background: linear-gradient(145deg, #cbd5e1 0%, #94a3b8 100%);
+      border: 1px solid #64748b;
+      border-radius: 0.85rem;
+      padding: 1.15rem;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       color: #0f172a;
     }
-    /* Color-Coded Performance Badges */
-    .badge-gold {
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .badge-vip {
       background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
       color: #451a03;
       border: 1px solid #d97706;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
     }
-    .badge-green {
-      background: linear-gradient(135deg, #bbf7d0 0%, #22c55e 100%);
-      color: #052e16;
-      border: 1px solid #16a34a;
+    .badge-std {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #94a3b8;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
     }
-    /* Custom BLUE Badge for Below 55% (D to C Tier) */
-    .badge-blue {
-      background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+    .score-pill {
+      background: #0f172a;
       color: #ffffff;
-      border: 1px solid #1d4ed8;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.5rem;
     }
-    .badge-hired {
-      background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 0.55rem;
+      border-radius: 0.65rem;
+    }
+    .avatar-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #0284c7;
       color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid #ffffff;
+      overflow: hidden;
+    }
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profile-info h3 { font-size: 1rem; font-weight: 800; color: #0f172a; }
+    .profile-info .qual { font-size: 0.8rem; font-weight: 700; color: #0369a1; }
+    .profile-info .meta { font-size: 0.75rem; font-weight: 600; color: #334155; }
+
+    /* Color-coded Course Box (Golden = Highest, Green = Medium, Yellow = Lowest) */
+    .course-box {
+      border-radius: 0.6rem;
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .grade-golden {
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+      color: #422006;
+      border: 1px solid #ca8a04;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+    }
+    .grade-green {
+      background-color: #dcfce7;
+      color: #14532d;
+      border: 1px solid #4ade80;
+    }
+    .grade-yellow {
+      background-color: #fef9c3;
+      color: #713f12;
+      border: 1px solid #fde047;
+    }
+
+    .course-box-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid rgba(0,0,0,0.15);
+    }
+    .course-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      padding: 0.15rem 0;
+    }
+    .summary-box {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .summary-text {
+      font-size: 0.78rem;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+    .summary-text:last-child { margin-bottom: 0; }
+
+    .btn-unlock {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: #059669;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.65rem;
+      border-radius: 0.5rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    }
+    .btn-unlock:hover { background: #047857; }
+    .btn-hired {
+      width: 100%;
+      background: #6b21a8;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.65rem;
+      border-radius: 0.5rem;
+      border: none;
+      cursor: not-allowed;
+    }
+
+    /* Panel Container (Creator, Rules, Admin) */
+    .panel-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.85rem;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .panel-box h2 { font-size: 1.25rem; font-weight: 800; color: #0369a1; margin-bottom: 0.35rem; }
+    .panel-sub { font-size: 0.8rem; color: #64748b; margin-bottom: 1.25rem; }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; color: #1e293b; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .course-entry-row { display: flex; gap: 0.5rem; margin-bottom: 0.45rem; }
+    .course-entry-row input:first-child { flex: 2; }
+    .course-entry-row input:last-child { flex: 1; }
+
+    .checkbox-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.78rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    .btn-primary {
+      width: 100%;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #0369a1; }
+
+    /* Rules Styling */
+    .rule-section { margin-bottom: 1.25rem; }
+    .rule-section h3 { font-size: 1rem; font-weight: 800; color: #0f172a; margin-bottom: 0.4rem; }
+    .rule-list { padding-left: 1.2rem; font-size: 0.85rem; color: #334155; }
+    .rule-list li { margin-bottom: 0.4rem; }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .formula-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      padding: 0.65rem;
+      text-align: center;
+    }
+    .formula-card strong { display: block; font-size: 1rem; color: #0284c7; }
+    .formula-card span { font-size: 0.75rem; color: #474849; }
+    .formula-card.grade-golden strong, .formula-card.grade-golden span { color: #c0590a; }
+    .formula-card.grade-green strong, .formula-card.grade-green span { color: #06e45f; }
+    .formula-card.grade-yellow strong, .formula-card.grade-yellow span { color: #01262b; }
+
+    .grade-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.5rem; }
+    .grade-table th, .grade-table td { border: 1px solid #cbd5e1; padding: 0.45rem 0.6rem; text-align: left; }
+    .grade-table th { background: #f1f5f9; }
+
+    /* Admin Manager */
+    .admin-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .admin-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      margin-bottom: 0.5rem;
+      background: #f8fafc;
+      font-size: 0.82rem;
+    }
+    .admin-actions button {
+      border: none;
+      border-radius: 0.4rem;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .btn-purple { background: #7e22ce; }
+    .btn-red { background: #dc2626; }
+    .btn-signout { background: #475569; color: #fff; border: none; border-radius: 0.4rem; padding: 0.4rem 0.75rem; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.75rem;
+      color: #475569;
+    }
+
+    @media (max-width: 600px) {
+      .form-row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+<body>
 
-  <!-- Independent Discovery Bridge Notice -->
-  <div class="bg-slate-900 text-amber-300 text-xs py-2 px-4 text-center border-b border-slate-700">
-    <strong>INDEPENDENT DISCOVERY BRIDGE NOTICE:</strong> YokosaCardJobs Zambia is strictly an independent digital bridge connecting Zambian graduates directly with hiring managers. We are NOT a recruitment agency, employer, or affiliated with any hiring institution, and we charge zero placement commissions.
+  <!-- DISCLAIMER BANNER -->
+  <div class="disclaimer-bar">
+    <strong>Important Notice:</strong> YokosaCardJobs is an independent bridge connecting Zambian graduates directly with employers. We are NOT a recruitment agency or affiliated with any hiring company. <strong>No false information or document uploads permitted.</strong>
   </div>
 
-  <!-- Top Navigation Header -->
-  <header class="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-slate-800 text-white flex items-center justify-center font-extrabold text-lg shadow">
-          YC
-        </div>
-        <div>
-          <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">YokosaCardJobs <span class="text-blue-600">Zambia</span></h1>
-          <p class="text-xs text-slate-500">Verified Visual Talent Cards &bull; Reverse Recruitment</p>
-        </div>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>YokosaCardJobs <span id="sync-status" class="sync-badge">chimotaGen Cloud Live</span></h1>
+        <p>Verified Graduate Talent Cards • Direct WhatsApp Video Interviews</p>
       </div>
-
-      <!-- 4 Integrated Screens Navigation -->
-      <nav class="flex flex-wrap justify-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-        <button onclick="switchScreen('board')" id="nav-board" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-white shadow-sm transition">
-          1. Scouting Board
-        </button>
-        <button onclick="switchScreen('creator')" id="nav-creator" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
-          2. Create Talent Card
-        </button>
-        <button onclick="switchScreen('rules')" id="nav-rules" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
-          3. Rules &amp; Grading
-        </button>
-        <button onclick="switchScreen('admin')" id="nav-admin" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
-          4. Admin Dashboard
-        </button>
-      </nav>
+      <div class="nav-btns">
+        <button class="btn-nav-light" onclick="showScreen('board')">Scouting Board</button>
+        <button class="btn-nav-dark" onclick="showScreen('creator')">+ Create Talent Card</button>
+        <button class="btn-nav-mid" onclick="showScreen('rules')">Rules &amp; Grading</button>
+        <button class="btn-nav-admin" onclick="showScreen('admin')">Admin</button>
+      </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
-
-    <!-- ========================================== -->
-    <!-- SCREEN 1: EMPLOYER SCOUTING BOARD          -->
-    <!-- ========================================== -->
-    <section id="screen-board" class="screen-section space-y-6">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+  <main>
+    <!-- SCREEN A: EMPLOYER SCOUTING BOARD -->
+    <section id="screen-board">
+      <div class="unlock-strip">
         <div>
-          <h2 class="text-2xl font-bold text-slate-900">Live Graduate Scouting Board</h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Filter verified graduates by qualification, institution, district, or performance badge. Unlock via Airtel/MTN Mobile Money (<strong class="text-slate-900">0972440523</strong>) and interview immediately via <strong class="text-emerald-700">WhatsApp Video Call</strong>.
-          </p>
+          <h2>Employer Instant Unlock Packs (Airtel / MTN Money: 0972440523)</h2>
+          <p>Pay upfront to unlock WhatsApp Video Call &amp; request documents privately from candidates. Zero placement commissions.</p>
         </div>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <span class="px-3 py-1.5 rounded-full font-bold badge-gold">76–100% Gold (A/A+)</span>
-          <span class="px-3 py-1.5 rounded-full font-bold badge-green">55–75.9% Green (C+ to B+)</span>
-          <span class="px-3 py-1.5 rounded-full font-bold badge-blue">&lt;55% Blue (D to C)</span>
+        <div class="pack-links">
+          <a class="pack-sky" href="https://wa.me/260972440523?text=Hello%20YokosaCardJobs%2C%20I%20want%20the%20Starter%20Pack%20(K25)." target="_blank">Starter Pack (K25)</a>
+          <a class="pack-amber" href="https://wa.me/260972440523?text=Hello%20YokosaCardJobs%2C%20I%20want%20the%20Hiring%20Manager%20Bundle%20(K50)." target="_blank">Manager Bundle (K50)</a>
+          <a class="pack-emerald" href="https://wa.me/260972440523?text=Hello%20YokosaCardJobs%2C%20I%20want%20the%2030-Day%20Unlimited%20Pass%20(K150)." target="_blank">30-Day Unlimited (K150)</a>
         </div>
       </div>
 
-      <!-- Search & Filter Bar -->
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <input type="text" id="filter-search" oninput="renderBoard()" placeholder="Search qualification, skill, or name..." class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
-        
-        <select id="filter-uni" onchange="renderBoard()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none">
-          <option value="">All Universities / Colleges</option>
-          <option value="UNZA">UNZA (University of Zambia)</option>
-          <option value="CBU">CBU (Copperbelt University)</option>
-          <option value="NRDC">NRDC (Natural Resources Dev. College)</option>
-          <option value="Mulungushi">Mulungushi University</option>
-          <option value="Cavendish">Cavendish University</option>
-          <option value="Other">Other Institution</option>
+      <div class="filter-grid">
+        <input id="filter-search" oninput="renderCards()" type="text" placeholder="Search field of study or name..." />
+        <input id="filter-uni" oninput="renderCards()" type="text" placeholder="Filter Institution (e.g. CBU, UNZA)..." />
+        <select id="filter-qual" onchange="renderCards()">
+          <option value="">All Qualification Levels</option>
+          <option value="BSc">Bachelor's Degree (BSc / BA)</option>
+          <option value="Diploma">Diploma</option>
+          <option value="Certificate">Certificate</option>
         </select>
-
-        <select id="filter-district" onchange="renderBoard()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none">
-          <option value="">All Districts</option>
-          <option value="Lusaka">Lusaka</option>
-          <option value="Kitwe">Kitwe</option>
-          <option value="Ndola">Ndola</option>
-          <option value="Kabwe">Kabwe</option>
-          <option value="Livingstone">Livingstone</option>
-          <option value="Chipata">Chipata</option>
-          <option value="Solwezi">Solwezi</option>
-        </select>
-
-        <select id="filter-tier" onchange="renderBoard()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none">
-          <option value="">All Performance Badges</option>
-          <option value="GOLD">Gold Badge (76% – 100%)</option>
-          <option value="GREEN">Green Badge (55% – 75.99%)</option>
-          <option value="BLUE">Blue Badge (Below 55%)</option>
-        </select>
-
-        <select id="filter-status" onchange="renderBoard()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none">
+        <select id="filter-status" onchange="renderCards()">
           <option value="ALL">All Statuses</option>
           <option value="AVAILABLE">Available Only</option>
-          <option value="VIP">VIP Verified Only</option>
           <option value="HIRED">Recently Hired</option>
         </select>
       </div>
 
-      <!-- Cards Grid -->
-      <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="cards-grid" class="cards-grid">
+        <p style="color:#475569; font-size:0.9rem;">Loading live candidates from chimotaGen cloud...</p>
+      </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- SCREEN 2: YOUTH TALENT CARD CREATOR        -->
-    <!-- ========================================== -->
-    <section id="screen-creator" class="screen-section hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Form Column -->
-        <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
-          <div>
-            <h2 class="text-2xl font-bold text-slate-900">Youth Talent Card Creator</h2>
-            <p class="text-sm text-slate-600">Create your verified visual Talent Card for free (Standard K0) or upgrade to VIP Verified (K50). Your Top 5 courses are ranked automatically from #1 to #5.</p>
+    <!-- SCREEN B: YOUTH TALENT CARD CREATOR -->
+    <section id="screen-creator" class="hidden">
+      <div class="panel-box">
+        <h2>Create Your YokosaCardJobs Talent Card</h2>
+        <p class="panel-sub">Submissions are verified by Admin before going live. <strong>Do NOT attach documents here</strong>—only recruiters may request official transcripts or CVs after unlocking your profile.</p>
+
+        <form onsubmit="submitCandidateWhatsApp(event)">
+          <div class="form-group">
+            <label>1. Select Package</label>
+            <select id="c-tier">
+              <option value="Standard Talent Card (FREE K0)">Standard Talent Card — FREE (K0)</option>
+              <option value="VIP Verified + Tailored CV (K50)">VIP Verified Gold Badge + Tailored CV — K50 One-Time</option>
+            </select>
           </div>
 
-          <!-- Mandatory Candidate Rules -->
-          <div class="bg-red-50 border border-red-200 rounded-xl p-4 text-xs text-red-900 space-y-1.5">
-            <p class="font-bold text-sm text-red-800">Mandatory Candidate Rules (Before Proceeding):</p>
-            <ul class="list-disc pl-5 space-y-1">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input id="c-name" required type="text" placeholder="e.g. Mutale Banda" />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number *</label>
+              <input id="c-phone" required type="tel" placeholder="e.g. 097XXXXXXX" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>University / College *</label>
+              <input id="c-uni" required type="text" placeholder="e.g. CBU, UNZA, NRDC" />
+            </div>
+            <div class="form-group">
+              <label>Qualification &amp; Graduation Year *</label>
+              <input id="c-qual" required type="text" placeholder="e.g. BSc Fisheries (2025)" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Current District *</label>
+            <input id="c-district" required type="text" placeholder="e.g. Lusaka, Kitwe, Ndola" />
+          </div>
+
+          <div class="form-group">
+            <label>Top 5 Best Courses / Subjects (Exact Percentage Marks) *</label>
+            <p class="panel-sub" style="margin-bottom:0.5rem;">Automatically ranked #1 to #5, graded (A+ to D), and color-coded (Yellow, Green, Golden).</p>
+            <div class="course-entry-row"><input required type="text" class="c-cname" placeholder="Course 1 Name" /><input required type="number" step="0.01" min="0" max="100" class="c-cmark" placeholder="%" /></div>
+            <div class="course-entry-row"><input required type="text" class="c-cname" placeholder="Course 2 Name" /><input required type="number" step="0.01" min="0" max="100" class="c-cmark" placeholder="%" /></div>
+            <div class="course-entry-row"><input required type="text" class="c-cname" placeholder="Course 3 Name" /><input required type="number" step="0.01" min="0" max="100" class="c-cmark" placeholder="%" /></div>
+            <div class="course-entry-row"><input required type="text" class="c-cname" placeholder="Course 4 Name" /><input required type="number" step="0.01" min="0" max="100" class="c-cmark" placeholder="%" /></div>
+            <div class="course-entry-row"><input required type="text" class="c-cname" placeholder="Course 5 Name" /><input required type="number" step="0.01" min="0" max="100" class="c-cmark" placeholder="%" /></div>
+          </div>
+
+          <div class="form-group">
+            <label>Workplace Skills &amp; Attachments Summary *</label>
+            <textarea id="c-exp" required rows="3" placeholder="Rate/describe your English, Local Languages, Writing, MS Excel, Fieldwork, Teamwork, Problem Solving, and past attachments..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>One Honest Growth Area *</label>
+            <input id="c-growth" required type="text" placeholder="e.g. Learning advanced statistical software" />
+          </div>
+
+          <div class="checkbox-box">
+            <input type="checkbox" required id="anti-fraud" style="margin-top:3px;" />
+            <label for="anti-fraud">I certify that all information and marks entered above are 100% true. I understand that adding false information results in immediate permanent removal and that I will only share official documents directly with verified recruiters upon request.</label>
+          </div>
+
+          <button type="submit" class="btn-primary">Submit Profile to Admin via WhatsApp (0972440523)</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN C: RULES & GRADING GUIDE -->
+    <section id="screen-rules" class="hidden">
+      <div class="panel-box">
+        <h2>Platform Rules, Grading Scale &amp; 90-Point Formula</h2>
+        <p class="panel-sub">Transparent standards protecting both Zambian graduates and hiring managers.</p>
+
+        <div class="rule-section">
+          <h3>1. Independent Bridge Notice &amp; Strict Rules</h3>
+          <ul class="rule-list">
+            <li><strong>Not a Recruitment Agency:</strong> YokosaCardJobs is strictly a technology bridge that helps employers discover, evaluate, and interview graduates. We are not affiliated with any hiring organization and do not guarantee job placement.</li>
+            <li><strong>No Document Attachments Allowed:</strong> Graduates must not attach CVs, transcripts, or NRC scans on the platform. Only recruiters may request official documents privately after unlocking a candidate.</li>
+            <li><strong>Zero False Information Policy:</strong> Submitting falsified course marks, fake degrees, or misleading claims results in immediate blacklisting.</li>
+            <li><strong>Hired Showcase Policy:</strong> Placed graduates remain visible on the board for 14–30 days with a purple <strong>HIRED</strong> badge while paid unlocks are disabled.</li>
+          </ul>
+        </div>
+
+        <div class="rule-section">
+          <h3>2. 90-Point Rating Index (Academics = 30% Weight)</h3>
+          <div class="formula-grid">
+            <div class="formula-card"><strong>27 / 27 pts</strong><span>Top 5 Courses (30%)</span></div>
+            <div class="formula-card"><strong>30 / 30 pts</strong><span>Knowledge &amp; Exp</span></div>
+            <div class="formula-card"><strong>28 / 28 pts</strong><span>Practical Skills</span></div>
+            <div class="formula-card"><strong>5 / 5 pts</strong><span>Professional Index</span></div>
+          </div>
+        </div>
+
+        <div class="rule-section">
+          <h3>3. Course Grading Scale &amp; Color Coding</h3>
+          <table class="grade-table">
+            <thead>
+              <tr><th>Grade</th><th>Percentage Range</th><th>Performance Tier</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A+</strong></td><td>86% – 100%</td><td>Distinction Plus</td></tr>
+              <tr><td><strong>A</strong></td><td>76% – 85%</td><td>Distinction</td></tr>
+              <tr><td><strong>B+</strong></td><td>71% – 75%</td><td>Merit Plus</td></tr>
+              <tr><td><strong>B</strong></td><td>62% – 70%</td><td>Merit</td></tr>
+              <tr><td><strong>C+</strong></td><td>55% – 61%</td><td>Credit Plus</td></tr>
+              <tr><td><strong>C</strong></td><td>51% – 54%</td><td>Credit</td></tr>
+              <tr><td><strong>D+</strong></td><td>46% – 50%</td><td>Pass Plus</td></tr>
+              <tr><td><strong>D</strong></td><td>39.99% – 45%</td><td>Bare Pass</td></tr>
+            </tbody>
+          </table>
+
+          <div class="formula-grid" style="margin-top:0.75rem;">
+            <div class="formula-card grade-golden"><strong>Golden Badge</strong><span>Highest Marks (76% – 100%)</span></div>
+            <div class="formula-card grade-green"><strong>Green Badge</strong><span>Medium Marks (55% – 75%)</span></div>
+            <div class="formula-card grade-yellow"><strong>Yellow Badge</strong><span>Lowest Marks (Below 55%)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN D: PRIVATE ADMIN DASHBOARD (FIREBASE AUTHENTICATED) -->
+    <section id="screen-admin" class="hidden">
+      <div class="panel-box">
+        <div id="admin-login-box">
+          <h2>Firebase Admin Security Gate</h2>
+          <p class="panel-sub">Sign in with your authorized Firebase Admin email and password (Project: <strong>chimotagen</strong>) to publish, edit, or delete live candidates.</p>
+          <form onsubmit="loginFirebaseAdmin(event)">
+            <div class="form-group">
+              <label>Admin Email *</label>
+              <input id="admin-email" required type="email" placeholder="Enter your Firebase Admin email..." />
+            </div>
+            <div class="form-group">
+              <label>Admin Password *</label>
+              <input id="admin-pass" required type="password" placeholder="Enter your Firebase Admin password..." />
+            </div>
+            <button type="submit" id="btn-admin-signin" class="btn-primary">Sign In to Live Admin Dashboard</button>
+          </form>
+        </div>
+
+        <div id="admin-panel" class="hidden">
+          <div class="admin-header-bar">
+            <div>
+              <h2 style="margin:0;">Publish Verified Talent Card</h2>
+              <p class="panel-sub" style="margin:0;">Signed in as: <strong id="admin-user-email"></strong></p>
+            </div>
+            <button type="button" onclick="logoutFirebaseAdmin()" class="btn-signout">Sign Out</button>
+          </div>
+
+          <form onsubmit="publishCandidate(event)">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Package Tier</label>
+                <select id="a-tier">
+                  <option value="VIP">VIP Verified (Gold Badge — K15 Unlock)</option>
+                  <option value="STD">Standard Card (K5 Unlock)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Candidate Full Name *</label>
+                <input id="a-name" required type="text" placeholder="e.g. Mwila Tembo" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Institution *</label>
+                <input id="a-uni" required type="text" placeholder="e.g. Copperbelt University (CBU)" />
+              </div>
+              <div class="form-group">
+                <label>Qualification &amp; Year *</label>
+                <input id="a-qual" required type="text" placeholder="e.g. BSc Fisheries & Aquaculture (2025)" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Field of Study (For Filtering) *</label>
+                <input id="a-field" required type="text" placeholder="e.g. Fisheries & Aquaculture" />
+              </div>
+              <div class="form-group">
+                <label>District *</label>
+                <input id="a-district" required type="text" placeholder="e.g. Lusaka, Kitwe, Siavonga" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Headshot Image URL (Optional — Leave blank for Initials Avatar)</label>
+              <input id="a-photo" type="url" placeholder="https://..." />
+            </div>
+
+            <div class="form-group">
+              <label>Top 5 Courses (Format: Course1:88, Course2:80, Course3:74, Course4:67, Course5:60) *</label>
+              <input id="a-courses" required type="text" placeholder="Aquaculture Systems:88, Fish Pathology:81, Water Quality:74, Limnology:68, Biostatistics:64" />
+            </div>
+
+            <div class="formula-grid" style="margin-bottom:1rem;">
+              <div class="form-group" style="margin:0;">
+                <label>Exp Score (/30)</label>
+                <input id="a-exp-score" required type="number" step="0.5" min="0" max="30" value="25" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Skills Score (/28)</label>
+                <input id="a-skill-score" required type="number" step="0.5" min="0" max="28" value="24" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Prof Index (/5)</label>
+                <input id="a-prof-score" required type="number" step="0.5" min="0" max="5" value="5" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Key Workplace &amp; Language Skills *</label>
+              <input id="a-skills" required type="text" placeholder="e.g. MS Excel, Field Data Collection, English, Bemba, Nyanja" />
+            </div>
+
+            <div class="form-group">
+              <label>Attachments, Internships &amp; Work Summary *</label>
+              <textarea id="a-exp" required rows="2" placeholder="Summary of verified attachments, enumerator roles, or work experience..."></textarea>
+            </div>
+
+            <button type="submit" id="btn-publish" class="btn-primary">Publish Candidate Live to chimotaGen Cloud</button>
+          </form>
+
+          <hr style="margin:1.5rem 0; border:0; border-top:1px solid #e2e8f0;" />
+          <h3 style="font-size:1rem; font-weight:800; margin-bottom:0.75rem;">Live Firestore Candidates (<span id="admin-count">0</span>)</h3>
+          <div id="admin-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 YokosaCardJobs. All Rights Reserved. Independent Graduate Discovery Bridge • Zambia.
+  </footer>
+
+  <!-- FIREBASE v10.12.2 MODULAR SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, updateDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC1KQfRAEBpFICZpz4-yQnbzXqA7XSYPSA",
+      authDomain: "chimotagen.firebaseapp.com",
+      projectId: "chimotagen",
+      storageBucket: "chimotagen.firebasestorage.app",
+      messagingSenderId: "227712666146",
+      appId: "1:227712666146:web:23a56d4c41e33d363f187b",
+      measurementId: "G-Q7QR3WE093"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let candidates = [];
+
+    // --- AUTH STATE OBSERVER ---
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        document.getElementById('admin-user-email').textContent = user.email;
+      } else {
+        document.getElementById('admin-login-box').classList.remove('hidden');
+        document.getElementById('admin-panel').classList.add('hidden');
+      }
+    });
+
+    // --- REAL-TIME FIRESTORE LISTENER ---
+    const candidatesCol = collection(db, "candidates");
+    onSnapshot(candidatesCol, (snapshot) => {
+      const liveList = [];
+      snapshot.forEach((docSnap) => {
+        liveList.push({ id: docSnap.id, ...docSnap.data() });
+      });
+      liveList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      candidates = liveList;
+      window.renderCards();
+      window.renderAdminList();
+    }, (error) => {
+      console.error("Firestore read error:", error);
+      const badge = document.getElementById('sync-status');
+      badge.textContent = "Check Firestore Rules";
+      badge.style.background = "#991b1b";
+      badge.style.color = "#fecaca";
+    });
+
+    // --- GRADING & COLOR LOGIC (GOLDEN = HIGHEST, GREEN = MEDIUM, YELLOW = LOWEST) ---
+    function getGrade(mark) {
+      if (mark >= 86) return 'A+';
+      if (mark >= 76) return 'A';
+      if (mark >= 71) return 'B+';
+      if (mark >= 62) return 'B';
+      if (mark >= 55) return 'C+';
+      if (mark >= 51) return 'C';
+      if (mark >= 46) return 'D+';
+      if (mark >= 39.99) return 'D';
+      return 'F';
+    }
+
+    function getColorTier(avg) {
+      if (avg >= 76) return { cls: 'grade-golden', label: 'Golden Tier (Highest)' };
+      if (avg >= 55) return { cls: 'grade-green', label: 'Green Tier (Medium)' };
+      return { cls: 'grade-yellow', label: 'Yellow Tier (Base)' };
+    }
+
+    function getInitials(name) {
+      return (name || 'ZM').split(' ').map(p => p[0]).join('').substring(0, 2).toUpperCase();
+    }
+
+    function parseCourseList(raw) {
+      if (Array.isArray(raw)) return raw;
+      if (typeof raw === 'string' && raw.includes(':')) {
+        return raw.split(',').map(item => {
+          const parts = item.split(':');
+          return { name: parts[0].trim(), mark: parseFloat(parts[1]) || 0 };
+        });
+      }
+      return [];
+    }
+
+    // --- SCREEN NAVIGATION ---
+    window.showScreen = function(screen) {
+      ['board', 'creator', 'rules', 'admin'].forEach(s => {
+        document.getElementById('screen-' + s).classList.add('hidden');
+      });
+      document.getElementById('screen-' + screen).classList.remove('hidden');
+    };
+
+    // --- RENDER TALENT CARDS ---
+    window.renderCards = function() {
+      const grid = document.getElementById('cards-grid');
+      const search = document.getElementById('filter-search').value.toLowerCase();
+      const uniFilter = document.getElementById('filter-uni').value.toLowerCase();
+      const qualFilter = document.getElementById('filter-qual').value.toLowerCase();
+      const statusFilter = document.getElementById('filter-status').value;
+
+      grid.innerHTML = '';
+
+      const filtered = candidates.filter(c => {
+        const name = (c.name || '').toLowerCase();
+        const qual = (c.qual || '').toLowerCase();
+        const field = (c.field || '').toLowerCase();
+        const inst = (c.inst || c.uni || '').toLowerCase();
+        const isHired = c.status === 'HIRED' || c.hired === true;
+
+        const matchSearch = name.includes(search) || qual.includes(search) || field.includes(search);
+        const matchUni = inst.includes(uniFilter);
+        const matchQual = !qualFilter || qual.includes(qualFilter);
+        const matchStatus = statusFilter === 'ALL' || (statusFilter === 'HIRED' && isHired) || (statusFilter === 'AVAILABLE' && !isHired);
+        return matchSearch && matchUni && matchQual && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p style="color:#475569; font-size:0.9rem;">No published candidates match your filter yet.</p>';
+        return;
+      }
+
+      filtered.forEach(c => {
+        const courseArr = parseCourseList(c.courses);
+        const rankedCourses = [...courseArr].sort((a, b) => b.mark - a.mark);
+        const avgMark = rankedCourses.length > 0
+          ? rankedCourses.reduce((sum, item) => sum + item.mark, 0) / rankedCourses.length
+          : 0;
+
+        // Top 5 Courses = 30% of 90-point index (max 27 points)
+        const coursePoints = c.sCourse !== undefined ? Number(c.sCourse) : Math.round((avgMark / 100) * 27);
+        const expPts = Number(c.sExp ?? c.expScore ?? 0);
+        const skillPts = Number(c.sSkill ?? c.skillScore ?? 0);
+        const profPts = Number(c.sProf ?? c.profScore ?? 0);
+        const totalScore = c.total ? c.total : (coursePoints + expPts + skillPts + profPts);
+
+        const colorInfo = getColorTier(avgMark);
+        const isHired = c.status === 'HIRED' || c.hired === true;
+        const instName = c.inst || c.uni || '';
+        const distName = c.dist || c.district || '';
+
+        const coursesHtml = rankedCourses.map((crs, idx) =>
+          `<div class="course-item">
+            <span><strong>#${idx + 1}</strong> ${crs.name}</span>
+            <span><strong>${crs.mark}% (${getGrade(crs.mark)})</strong></span>
+          </div>`
+        ).join('');
+
+        const unlockPrice = c.tier === 'VIP' ? 'K20' : 'K5';
+        const waText = encodeURIComponent(`Hello YokosaCardJobs Admin, I want to unlock Candidate ${c.name} (${c.qual} - ${instName}) for a WhatsApp Video Call (${unlockPrice}).`);
+
+        const avatarHtml = c.photo
+          ? `<img src="${c.photo}" alt="${c.name}" onerror="this.style.display='none'; this.parentElement.textContent='${getInitials(c.name)}';" />`
+          : getInitials(c.name);
+
+        const card = document.createElement('div');
+        card.className = 'talent-card';
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="${c.tier === 'VIP' ? 'badge-vip' : 'badge-std'}">${c.tier === 'VIP' ? '★ VIP Verified' : 'Standard Card'}</span>
+              <span class="score-pill">${totalScore} / 90</span>
+            </div>
+
+            <div class="profile-row">
+              <div class="avatar-circle">${avatarHtml}</div>
+              <div class="profile-info">
+                <h3>${c.name}</h3>
+                <div class="qual">${c.qual}</div>
+                <div class="meta">${instName} • ${distName}</div>
+              </div>
+            </div>
+
+            <div class="course-box ${colorInfo.cls}">
+              <div class="course-box-header">
+                <span>Top 5 Courses (30%: ${coursePoints}/27)</span>
+                <span>Avg: ${avgMark.toFixed(1)}%</span>
+              </div>
+              ${coursesHtml}
+            </div>
+
+            <div class="summary-box">
+              ${c.skills ? `<p class="summary-text"><strong>Skills:</strong> ${c.skills}</p>` : ''}
+              <p class="summary-text"><strong>Experience:</strong> ${c.exp || c.summary || ''}</p>
+            </div>
+          </div>
+
+          <div>
+            ${isHired
+              ? `<button disabled class="btn-hired">■ HIRED (Placed via YokosaCardJobs)</button>`
+              : `<a href="https://wa.me/260972440523?text=${waText}" target="_blank" class="btn-unlock">Unlock WhatsApp Video Call (${unlockPrice})</a>`
+            }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    };
+
+    // --- CANDIDATE WHATSAPP SUBMISSION ---
+    window.submitCandidateWhatsApp = function(e) {
+      e.preventDefault();
+      const names = document.querySelectorAll('.c-cname');
+      const marks = document.querySelectorAll('.c-cmark');
+      let courseList = [];
+      for (let i = 0; i < names.length; i++) {
+        const m = parseFloat(marks[i].value);
+        courseList.push({ name: names[i].value.trim(), mark: m, grade: getGrade(m) });
+      }
+      courseList.sort((a, b) => b.mark - a.mark);
+      const formattedCourses = courseList.map((c, i) => `#${i + 1} ${c.name}: ${c.mark}% (${c.grade})`).join('%0A');
+
+      const msg = `*NEW YOKOSACARDJOBS TALENT CARD*%0A` +
+        `Package: ${document.getElementById('c-tier').value}%0A` +
+        `Name: ${document.getElementById('c-name').value}%0A` +
+        `WhatsApp: ${document.getElementById('c-phone').value}%0A` +
+        `Institution: ${document.getElementById('c-uni').value}%0A` +
+        `Qualification: ${document.getElementById('c-qual').value}%0A` +
+        `District: ${document.getElementById('c-district').value}%0A%0A` +
+        `*Top 5 Ranked Courses:*%0A${formattedCourses}%0A%0A` +
+        `*Skills & Experience:* ${document.getElementById('c-exp').value}%0A` +
+        `*Growth Area:* ${document.getElementById('c-growth').value}%0A%0A` +
+        `_I confirm all details are truthful. No documents attached._`;
+
+      window.open(`https://wa.me/260972440523?text=${msg}`, '_blank');
+    };
+
+    // --- FIREBASE ADMIN AUTH ---
+    window.loginFirebaseAdmin = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim();
+      const pass = document.getElementById('admin-pass').value;
+      const btn = document.getElementById('btn-admin-signin');
+      btn.textContent = "Signing in...";
+      btn.disabled = true;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        alert("Sign-in failed: " + err.message);
+      } finally {
+        btn.textContent = "Sign In to Live Admin Dashboard";
+        btn.disabled = false;
+      }
+    };
+
+    window.logoutFirebaseAdmin = async function() {
+      await signOut(auth);
+    };
+
+    // --- PUBLISH TO FIRESTORE ---
+    window.publishCandidate = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-publish');
+      btn.textContent = "Publishing to chimotaGen Cloud...";
+      btn.disabled = true;
+
+      try {
+        const rawCoursesStr = document.getElementById('a-courses').value.trim();
+        const parsedCourses = parseCourseList(rawCoursesStr);
+        if (parsedCourses.length === 0) throw new Error("Invalid course format");
+
+        const avgMark = parsedCourses.reduce((sum, item) => sum + item.mark, 0) / parsedCourses.length;
+        const sCourse = Math.round((avgMark / 100) * 27);
+        const sExp = Number(document.getElementById('a-exp-score').value);
+        const sSkill = Number(document.getElementById('a-skill-score').value);
+        const sProf = Number(document.getElementById('a-prof-score').value);
+        const total = String(sCourse + sExp + sSkill + sProf);
+
+        const docData = {
+          name: document.getElementById('a-name').value.trim(),
+          tier: document.getElementById('a-tier').value,
+          status: "AVAILABLE",
+          inst: document.getElementById('a-uni').value.trim(),
+          qual: document.getElementById('a-qual').value.trim(),
+          field: document.getElementById('a-field').value.trim(),
+          dist: document.getElementById('a-district').value.trim(),
+          photo: document.getElementById('a-photo').value.trim(),
+          courses: rawCoursesStr,
+          skills: document.getElementById('a-skills').value.trim(),
+          exp: document.getElementById('a-exp').value.trim(),
+          sExp: sExp,
+          sSkill: sSkill,
+          sCourse: sCourse,
+          sProf: sProf,
+          total: total,
+          createdAt: Date.now()
+        };
+
+        await addDoc(collection(db, "candidates"), docData);
+        e.target.reset();
+        alert("Candidate published live across Zambia!");
+        window.showScreen('board');
+      } catch (err) {
+        alert("Error publishing candidate: " + err.message);
+      } finally {
+        btn.textContent = "Publish Candidate Live to chimotaGen Cloud";
+        btn.disabled = false;
+      }
+    };
+
+    window.toggleHired = async function(id, currentStatus) {
+      const nextStatus = currentStatus === 'HIRED' ? 'AVAILABLE' : 'HIRED';
+      try {
+        await updateDoc(doc(db, "candidates", id), { status: nextStatus });
+      } catch (err) {
+        alert("Update failed: " + err.message);
+      }
+    };
+
+    window.deleteCandidate = async function(id) {
+      if (!confirm("Permanently delete this candidate from Firestore?")) return;
+      try {
+        await deleteDoc(doc(db, "candidates", id));
+      } catch (err) {
+        alert("Delete failed: " + err.message);
+      }
+    };
+
+    window.renderAdminList = function() {
+      const list = document.getElementById('admin-list');
+      const countEl = document.getElementById('admin-count');
+      if (!list) return;
+      if (countEl) countEl.textContent = candidates.length;
+
+      list.innerHTML = candidates.map(c => {
+        const isHired = c.status === 'HIRED' || c.hired === true;
+        const statusStr = isHired ? 'HIRED' : 'AVAILABLE';
+        return `<div class="admin-item">
+          <div><strong>${c.name}</strong> (${c.inst || c.uni || ''}) — <strong>${statusStr}</strong> [${c.total || ''}/90]</div>
+          <div class="admin-actions">
+            <button class="btn-purple" onclick="toggleHired('${c.id}', '${statusStr}')">Toggle HIRED</button>
+            <button class="btn-red" onclick="deleteCandidate('${c.id}')">Delete</button>
+          </div>
+        </div>`;
+      }).join('');
+    };
+  </script>
+</body>
+</html>
