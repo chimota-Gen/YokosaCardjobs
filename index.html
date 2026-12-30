@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YokosaCardJobs Zambia — Verified Graduate Talent Cards & Scouting Board</title>
+  <meta name="description" content="YokosaCardJobs Zambia connects verified university and college graduates from UNZA, CBU, NRDC, Mulungushi, and Cavendish directly with hiring managers across Lusaka, Kitwe, Ndola, and Zambia." />
+  <meta name="keywords" content="YokosaCardJobs Zambia, jobs in Zambia, Lusaka, Kitwe, Ndola, UNZA, CBU, NRDC, Mulungushi, Cavendish, graduate talent cards, recruitment Zambia" />
+  
+  <!-- Open Graph Social Preview -->
+  <meta property="og:title" content="YokosaCardJobs Zambia — Reverse Recruitment & Talent Cards" />
+  <meta property="og:description" content="Filter verified Zambian graduates by qualification, university, and Top 5 subject scores. Unlock via Mobile Money and interview on WhatsApp Video." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://github.io" />
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "YokosaCardJobs Zambia",
+    "url": "https://github.io",
+    "description": "Independent digital discovery bridge connecting Zambian graduates directly with hiring managers."
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://tailwindcss.com"></script>
+  
+  <style>
+    /* Slate-Gray Gradient Frame for Gray Overlay Talent Cards */
+    .talent-card-frame {
+      background: linear-gradient(145deg, #334155 0%, #475569 50%, #1e293b 100%);
+      border: 1px solid #64748b;
+    }
+    .inner-panel {
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    /* Color-Coded Performance Badges */
+    .badge-gold {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      color: #451a03;
+      border: 1px solid #d97706;
+    }
+    .badge-green {
+      background: linear-gradient(135deg, #bbf7d0 0%, #22c55e 100%);
+      color: #052e16;
+      border: 1px solid #16a34a;
+    }
+    /* Custom BLUE Badge for Below 55% (D to C Tier) */
+    .badge-blue {
+      background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+      color: #ffffff;
+      border: 1px solid #1d4ed8;
+    }
+    .badge-hired {
+      background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Independent Discovery Bridge Notice -->
+  <div class="bg-slate-900 text-amber-300 text-xs py-2 px-4 text-center border-b border-slate-700">
+    <strong>INDEPENDENT DISCOVERY BRIDGE NOTICE:</strong> YokosaCardJobs Zambia is strictly an independent digital bridge connecting Zambian graduates directly with hiring managers. We are NOT a recruitment agency, employer, or affiliated with any hiring institution, and we charge zero placement commissions.
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-slate-800 text-white flex items-center justify-center font-extrabold text-lg shadow">
+          YC
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">YokosaCardJobs <span class="text-blue-600">Zambia</span></h1>
+          <p class="text-xs text-slate-500">Verified Visual Talent Cards &bull; Reverse Recruitment</p>
+        </div>
+      </div>
+
+      <!-- 4 Integrated Screens Navigation -->
+      <nav class="flex flex-wrap justify-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button onclick="switchScreen('board')" id="nav-board" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-white shadow-sm transition">
+          1. Scouting Board
+        </button>
+        <button onclick="switchScreen('creator')" id="nav-creator" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          2. Create Talent Card
+        </button>
+        <button onclick="switchScreen('rules')" id="nav-rules" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          3. Rules &amp; Grading
+        </button>
+        <button onclick="switchScreen('admin')" id="nav-admin" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          4. Admin Dashboard
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
+
+    <!-- ========================================== -->
+    <!-- SCREEN 1: EMPLOYER SCOUTING BOARD          -->
+    <!-- ========================================== -->
+    <section id="screen-board" class="screen-section space-y-6">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Live Graduate Scouting Board</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Filter verified graduates by qualification, institution, district, or performance badge. Unlock via Airtel/MTN Mobile Money (<strong class="text-slate-900">0972440523</strong>) and interview immediately via <strong class="text-emerald-700">WhatsApp Video Call</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-full font-bold badge-gold">76–100% Gold (A/A+)</span>
+          <span class="px-3 py-1.5 rounded-full font-bold badge-green">55–75.9% Green (C+ to B+)</span>
+          <span class="px-3 py-1.5 rounded-full font-bold badge-blue">&lt;55% Blue (D to C)</span>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <input type="text" id="filter-search" oninput="renderBoard()" placeholder="Search qualification, skill, or name..." class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        
+        <select id="filter-uni" onchange="renderBoard()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none">
+          <option value="">All Universities / Colleges</option>
+          <option value="UNZA">UNZA (University of Zambia)</option>
+          <option value="CBU">CBU (Copperbelt University)</option>
+          <option value="NRDC">NRDC (Natural Resources Dev. College)</option>
+          <option value="Mulungushi">Mulungushi University</option>
+          <option value="Cavendish">Cavendish University</option>
+          <option value="Other">Other Institution</option>
+        </select>
+
+        <select id="filter-district" onchange="renderBoard()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none">
+          <option value="">All Districts</option>
+          <option value="Lusaka">Lusaka</option>
+          <option value="Kitwe">Kitwe</option>
+          <option value="Ndola">Ndola</option>
+          <option value="Kabwe">Kabwe</option>
+          <option value="Livingstone">Livingstone</option>
+          <option value="Chipata">Chipata</option>
+          <option value="Solwezi">Solwezi</option>
+        </select>
+
+        <select id="filter-tier" onchange="renderBoard()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none">
+          <option value="">All Performance Badges</option>
+          <option value="GOLD">Gold Badge (76% – 100%)</option>
+          <option value="GREEN">Green Badge (55% – 75.99%)</option>
+          <option value="BLUE">Blue Badge (Below 55%)</option>
+        </select>
+
+        <select id="filter-status" onchange="renderBoard()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none">
+          <option value="ALL">All Statuses</option>
+          <option value="AVAILABLE">Available Only</option>
+          <option value="VIP">VIP Verified Only</option>
+          <option value="HIRED">Recently Hired</option>
+        </select>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SCREEN 2: YOUTH TALENT CARD CREATOR        -->
+    <!-- ========================================== -->
+    <section id="screen-creator" class="screen-section hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Form Column -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Youth Talent Card Creator</h2>
+            <p class="text-sm text-slate-600">Create your verified visual Talent Card for free (Standard K0) or upgrade to VIP Verified (K50). Your Top 5 courses are ranked automatically from #1 to #5.</p>
+          </div>
+
+          <!-- Mandatory Candidate Rules -->
+          <div class="bg-red-50 border border-red-200 rounded-xl p-4 text-xs text-red-900 space-y-1.5">
+            <p class="font-bold text-sm text-red-800">Mandatory Candidate Rules (Before Proceeding):</p>
+            <ul class="list-disc pl-5 space-y-1">
